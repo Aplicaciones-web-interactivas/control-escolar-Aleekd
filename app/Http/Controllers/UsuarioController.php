@@ -11,7 +11,7 @@ class UsuarioController extends Controller
     public function store(Request $request)
     {
         $user = new User();
-        $user->name = $request->nombre;
+        $user->nombre = $request->nombre;
         $user->clave_institucional = $request->clave_institucional;
         $user->password = Hash::make($request->password);
         $user->rol = $request->rol;

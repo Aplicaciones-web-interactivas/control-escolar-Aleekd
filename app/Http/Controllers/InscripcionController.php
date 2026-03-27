@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Inscripcion;
-use App\Models\User; // Importante para buscar al alumno
+use App\Models\User;
 
 class InscripcionController extends Controller
 {
@@ -17,7 +17,7 @@ class InscripcionController extends Controller
     }
 
     $inscripcion = new Inscripcion();
-    $inscripcion->grupo_id = $request->grupo_id; // El grupo sigue siendo por ID por ahora
+    $inscripcion->grupo_id = $request->grupo_id; 
     $inscripcion->usuario_id = $alumno->id;
     $inscripcion->save();
 

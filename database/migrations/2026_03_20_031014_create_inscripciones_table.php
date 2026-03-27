@@ -11,7 +11,7 @@ return new class extends Migration
     Schema::create('inscripciones', function (Blueprint $table) {
         $table->id();
         $table->foreignId('grupo_id')->constrained('grupos')->onDelete('cascade');
-        $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade'); // Este sería el alumno
+        $table->foreignId('usuario_id')->constrained('users')->onDelete('cascade'); 
         $table->timestamps();
     });
 }

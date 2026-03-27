@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Academic Luminary - Control Escolar</title>
+    <title>Control Escolar</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -51,25 +51,41 @@
 </head>
 <body class="bg-surface text-on-surface min-h-screen flex flex-col">
 
-    <!-- TopNavBar -->
     <nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none bg-surface-container-low">
         <div class="flex items-center justify-between w-full px-8 py-4 max-w-[1440px] mx-auto">
-            <div class="text-xl font-black tracking-tighter text-blue-700 dark:text-blue-400">Academic Luminary</div>
+            <div class="text-xl font-black tracking-tighter text-blue-700 dark:text-blue-400">Control Escolar</div>
+            
             <div class="hidden md:flex items-center gap-8 font-['Inter'] antialiased text-sm font-medium tracking-tight">
-                <a class="{{ request()->is('usuarios') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/usuarios">Usuarios</a>
-                <a class="{{ request()->is('horarios') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/horarios">Horarios</a>
-                <a class="{{ request()->is('inscripciones') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/inscripciones">Inscripciones</a>
-                <a class="{{ request()->is('calificaciones') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/calificaciones">Calificaciones</a>
-                <a class="{{ request()->is('materias') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/materias">Materias</a>
-                <a class="{{ request()->is('grupos') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/grupos">Grupos</a>
+                
+                @auth
+                    @if(auth()->user()->rol === 'Admin')
+                        <a class="{{ request()->is('usuarios') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/usuarios">Usuarios</a>
+                        <a class="{{ request()->is('materias') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/materias">Materias</a>
+                        <a class="{{ request()->is('horarios') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/horarios">Horarios</a>
+                        <a class="{{ request()->is('grupos') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/grupos">Grupos</a>
+                    
+                    @elseif(auth()->user()->rol === 'Maestro')
+                        <a class="{{ request()->is('calificaciones') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/calificaciones">Calificaciones</a>
+                        <a class="{{ request()->is('tareas') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/tareas">Tareas</a>
+                    
+                    @elseif(auth()->user()->rol === 'Alumno')
+                        <a class="{{ request()->is('inscripciones') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/inscripciones">Inscripciones</a>
+                        <a class="{{ request()->is('tareas') ? 'text-blue-700 font-bold border-b-2 border-blue-600 pb-1' : 'text-slate-500 hover:text-blue-600 transition-colors' }}" href="/tareas">Tareas</a>
+                    @endif
+                @endauth
+
             </div>
+
             <div class="flex items-center gap-4">
-                <button class="p-2 rounded-full hover:bg-slate-50 transition-all duration-200">
-                    <span class="material-symbols-outlined text-slate-600">notifications</span>
-                </button>
-                <button class="p-2 rounded-full hover:bg-slate-50 transition-all duration-200">
-                    <span class="material-symbols-outlined text-slate-600">account_circle</span>
-                </button>
+                @auth
+                    <span class="text-sm font-bold text-slate-500">{{ auth()->user()->nombre }}</span>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="p-2 hover:bg-red-50 text-red-500 rounded-lg transition-all duration-200" title="Cerrar Sesión">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+                    </form>
+                @endauth
             </div>
         </div>
     </nav>
@@ -99,7 +115,7 @@
     <!-- Footer -->
     <footer class="max-w-[1440px] mx-auto w-full px-8 py-12 border-t border-surface-container-high opacity-80 mt-auto">
         <div class="flex justify-between items-center pt-8">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Academic Luminary © 2024</span>
+            
             <div class="flex gap-6">
                 <span class="text-xs font-medium cursor-pointer hover:text-primary">Privacidad</span>
                 <span class="text-xs font-medium cursor-pointer hover:text-primary">Soporte</span>

@@ -13,8 +13,6 @@ class HorarioController extends Controller
     {
         
         $materia = Materia::where('clave', $request->materia_id)->first();
-
-        
         $maestro = User::where('clave_institucional', $request->usuario_id)->first();
 
         
@@ -24,10 +22,8 @@ class HorarioController extends Controller
         if (!$maestro) {
             return back()->with('mensaje', 'Error: La clave del maestro "' . $request->usuario_id . '" no existe.');
         }
-
         
-        $horario = new Horario();
-        $horario->id = $request->id;
+        $horario = new Horario();        
         $horario->materia_id = $materia->id; 
         $horario->usuario_id = $maestro->id; 
         $horario->hora_inicio = $request->hora_inicio;
@@ -35,6 +31,7 @@ class HorarioController extends Controller
         $horario->dias = $request->dias;
         $horario->save();
 
-        return "El horario se guardó, pero la base de datos le puso el ID: " . $horario->id;
+        
+        return back()->with('mensaje', 'Horario registrado correctamente para la materia: ' . $materia->nombre);
     }
 }
